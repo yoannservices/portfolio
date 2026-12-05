@@ -72,7 +72,8 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'loisirs', path: 'loisirs/signal-faible/', mini: true, name: 'Signal Faible',  desc: 'Drone FPV acro : tunnels, bando, course et suivi de voitures en drift' },
     { cat: 'loisirs', path: 'loisirs/point-de-corde/',             name: 'Point de Corde',                desc: 'Simulation de F1 : 8 circuits, 19 bots, météo, stands, radio' },
     { cat: 'loisirs', path: 'loisirs/genou-a-terre/',             name: 'Genou à Terre',                desc: 'Grand Prix moto : 8 circuits, 21 bots, inclinaison réaliste, stands, météo' },
-    { cat: 'loisirs', path: 'loisirs/duel-party/', name: 'Tête-à-tête', desc: '13 mini-duels à deux sur le même clavier (ZQSD contre flèches)' },
+    { cat: 'loisirs', path: 'loisirs/duel-party/', mini: true, name: 'Tête-à-tête', desc: '13 mini-duels à deux sur le même clavier (ZQSD contre flèches)' },
+    { cat: 'outils',  path: 'outils/tempsavantGTAVI/', name: 'Temps avant GTA VI',     desc: "Compte à rebours jusqu'à la sortie de GTA VI" },
     { cat: 'outils',  path: 'outils/sport-live/',    name: 'Sport Live',            desc: 'Scores en direct, compos, stats et simulation 3D' },
     { cat: 'outils',  path: 'outils/music-player/',   name: 'Music Player',           desc: 'Lecteur audio & playlists' },
     { cat: 'outils',  path: 'outils/pokedex/',             name: 'Pokédex Complet',        desc: '1025 Pokémon' },
@@ -104,7 +105,7 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
   }
 
   // chaque projet (jeu, outil, développement, éducation) a son dépôt GitHub Pages, nommé comme son dossier ; en local, chemins du dossier web
-  const online = /github\.io$/.test(location.hostname);
+  const online = standalone || /github\.io$/.test(location.hostname);
   const NO_REPO = ['pieces-detachees-tel']; // projets gardés en local
   function url(p) {
     if (online && !NO_REPO.includes(p.path.split('/')[1])) return `https://yoannservices.github.io/${p.path.split('/')[1]}/`;
