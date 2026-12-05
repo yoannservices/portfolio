@@ -207,6 +207,7 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
       if (e.key === 'ArrowDown') { e.preventDefault(); focusIdx = Math.min(focusIdx + 1, all.length - 1); highlight(); all[focusIdx] && all[focusIdx].scrollIntoView({ block: 'nearest' }); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); focusIdx = Math.max(focusIdx - 1, 0); highlight(); all[focusIdx] && all[focusIdx].scrollIntoView({ block: 'nearest' }); }
       else if (e.key === 'Enter' && all[focusIdx]) { location.href = all[focusIdx].href; }
+      else if (e.key === 'Escape') { e.preventDefault(); open(false); toggle.focus(); } // le document ne la reçoit pas
     });
     document.addEventListener('click', e => { if (!menu.hidden && !bar.contains(e.target)) open(false); });
     document.addEventListener('keydown', e => {
