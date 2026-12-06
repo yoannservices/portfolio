@@ -67,11 +67,11 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'loisirs', path: 'loisirs/beton-brut/', mini: true, name: 'Béton Brut', desc: 'Skatepark 3D : whips, barspins, flips et grinds' },
     { cat: 'loisirs', path: 'loisirs/ligne-de-pente/', mini: true, name: 'Ligne de Pente', desc: 'VTT de descente freestyle : pistes par graine, tricks, biomes, boutique' },
     { cat: 'loisirs', path: 'loisirs/ornieres/', mini: true, name: 'Ornières', desc: 'Rallye avec copilote : spéciales par graine, surfaces, météo, dégâts, championnat' },
-    { cat: 'loisirs', path: 'loisirs/grandes-lignes/', mini: true, name: 'Grandes Lignes',      desc: 'Conduite ferroviaire : signalisation, gares et procédures' },
+    { cat: 'loisirs', path: 'loisirs/grandes-lignes/', mini: true, menu: '#setup, #modal', name: 'Grandes Lignes',      desc: 'Conduite ferroviaire : signalisation, gares et procédures' },
     { cat: 'loisirs', path: 'loisirs/premier-depart/', mini: true, name: 'Premier Départ', desc: 'Sapeur-pompier : alerte 18, FPT, lance et ARI dans une maison en feu' },
     { cat: 'loisirs', path: 'loisirs/signal-faible/', mini: true, name: 'Signal Faible',  desc: 'Drone FPV acro : tunnels, bando, course et suivi de voitures en drift' },
-    { cat: 'loisirs', path: 'loisirs/point-de-corde/',             name: 'Point de Corde',                desc: 'Simulation de F1 : 8 circuits, 19 bots, météo, stands, radio' },
-    { cat: 'loisirs', path: 'loisirs/genou-a-terre/',             name: 'Genou à Terre',                desc: 'Grand Prix moto : 8 circuits, 21 bots, inclinaison réaliste, stands, météo' },
+    { cat: 'loisirs', path: 'loisirs/point-de-corde/', mini: true,           name: 'Point de Corde',                desc: 'Simulation de F1 : 8 circuits, 19 bots, météo, stands, radio' },
+    { cat: 'loisirs', path: 'loisirs/genou-a-terre/', mini: true,           name: 'Genou à Terre',                desc: 'Grand Prix moto : 8 circuits, 21 bots, inclinaison réaliste, stands, météo' },
     { cat: 'loisirs', path: 'loisirs/duel-party/', mini: true, name: 'Tête-à-tête', desc: '13 mini-duels à deux sur le même clavier (ZQSD contre flèches)' },
     { cat: 'outils',  path: 'outils/tempsavantGTAVI/', name: 'Temps avant GTA VI',     desc: "Compte à rebours jusqu'à la sortie de GTA VI" },
     { cat: 'outils',  path: 'outils/sport-live/',    name: 'Sport Live',            desc: 'Scores en direct, compos, stats et simulation 3D' },
@@ -211,9 +211,35 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     });
     document.addEventListener('click', e => { if (!menu.hidden && !bar.contains(e.target)) open(false); });
     document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(menu.hidden); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (bar.getClientRects().length) open(menu.hidden); }
       else if (e.key === 'Escape' && !menu.hidden) { open(false); toggle.focus(); }
     });
+
+    // Jeux plein écran : la barre n'apparaît que dans un menu (pause, départ), jamais en jeu.
+    // PROJECTS : menu = sélecteur des menus du jeu (exclusif), pour un jeu dont le HUD ressemble à un menu ;
+    // sinon on devine : carte du kit (.hk-card/.hk-foot/.hk-scrim), bouton « Reprendre », menu déclaré pour hud-kit.js (data-hk-menu),
+    // ou panneau fixe plein écran à 2 boutons ou plus. Un jeu en canvas peut fournir window.__menuOpen().
+    if (current && current.mini) {
+      const shown = e => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).opacity !== '0';
+      const any = (sel, f = shown) => !!sel && [...document.querySelectorAll(sel)].some(f);
+      const panel = e => {
+        if (e.closest('.ui-bar') || e.tagName === 'CANVAS' || !shown(e)) return false;
+        const cs = getComputedStyle(e), r = e.getBoundingClientRect();
+        return /fixed|absolute/.test(cs.position) && cs.pointerEvents !== 'none' && r.width * r.height >= .2 * innerWidth * innerHeight
+          && [...e.querySelectorAll('button,a[href],[role=button],input,select')].filter(shown).length >= 2; // le HUD n'a qu'un bouton pause
+      };
+      const guess = () => any('.hk-card,.hk-foot,.hk-scrim')
+        || any('button', b => /^\s*(▶\s*)?Reprendre/i.test(b.textContent) && shown(b))
+        || any(document.documentElement.dataset.hkMenu || ((document.querySelector('script[data-menu]') || {}).dataset || {}).menu)
+        || any('body > *, body > * > *', panel);
+      const menuOpen = () => !!(window.__menuOpen && window.__menuOpen()) || (current.menu ? any(current.menu) : guess());
+      document.head.append(Object.assign(document.createElement('style'), { textContent: 'html.ui-mini:not(.ui-menu-open) .ui-bar{display:none!important}' }));
+      setInterval(() => {
+        const on = menuOpen();
+        document.documentElement.classList.toggle('ui-menu-open', on);
+        if (!on) open(false);
+      }, 250);
+    }
   }
 
   // Jeux sans pause native (pause: 'freeze') : le bouton pause d'assets/hud-kit.js appelle __pauseGame, qui fige requestAnimationFrame
