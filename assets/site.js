@@ -74,7 +74,6 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'loisirs', path: 'loisirs/point-de-corde/', mini: true,           name: 'Point de Corde',                desc: 'Simulation de F1 : 8 circuits, 19 bots, météo, stands, radio' },
     { cat: 'loisirs', path: 'loisirs/genou-a-terre/', mini: true,           name: 'Genou à Terre',                desc: 'Grand Prix moto : 8 circuits, 21 bots, inclinaison réaliste, stands, météo' },
     { cat: 'loisirs', path: 'loisirs/duel-party/', mini: true, name: 'Tête-à-tête', desc: '13 mini-duels à deux sur le même clavier (ZQSD contre flèches)' },
-    { cat: 'outils',  path: 'outils/tempsavantGTAVI/', name: 'Temps avant GTA VI',     desc: "Compte à rebours jusqu'à la sortie de GTA VI" },
     { cat: 'outils',  path: 'outils/sport-live/',    name: 'Sport Live',            desc: 'Scores en direct, compos, stats et simulation 3D' },
     { cat: 'outils',  path: 'outils/music-player/',   name: 'Music Player',           desc: 'Lecteur audio & playlists' },
     { cat: 'outils',  path: 'outils/pokedex/',             name: 'Pokédex Complet',        desc: '1025 Pokémon' },
