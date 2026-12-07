@@ -30,13 +30,14 @@ export function patch(T) {
       initHud(T, r, s);
     }
     if (s.skip) return;
+    if (s.resize && !r.getRenderTarget()) { s.resize = false; r.setPixelRatio(s.base); } // ici et pas dans tick : changer la taille vide la toile, l'image serait noire jusqu'au dessin suivant
     if (scene && scene.isScene && cam && cam.isPerspectiveCamera && (!r.getRenderTarget() || (r.hudView && r.hudView.scene === scene && r.hudView.camera === cam))) frameUpdate(T, scene, cam); // distance d'affichage, brouillard, portée, ombres, textures, matériaux (quality.js)
     return render.apply(r, a);
   });
 
   function start(r, s) {
     s.started = true;
-    addEventListener('gamesettings', () => r.setPixelRatio(s.base)); // niveau changé : nouveau plafond de résolution
+    addEventListener('gamesettings', () => { s.resize = true; }); // niveau changé : nouveau plafond de résolution
     let prev = performance.now(), lastDraw = 0;
     (function tick(now) {
       requestAnimationFrame(tick);
@@ -47,9 +48,9 @@ export function patch(T) {
       s.avg += (dt - s.avg) * 0.08;
       autoTick(s.avg, s.scale, dt);
       if (s.avg > 1000 / 50 && s.scale > MIN_SCALE) { // sous 50 FPS : on baisse la résolution
-        s.scale = Math.max(MIN_SCALE, s.scale - 0.1); s.avg = 16.7; s.good = 0; r.setPixelRatio(s.base);
+        s.scale = Math.max(MIN_SCALE, s.scale - 0.1); s.avg = 16.7; s.good = 0; s.resize = true;
       } else if (s.avg < 1000 / 54 && s.scale < 1) { // 54 FPS ou plus (un écran 60 Hz donne souvent 56-58 mesurés) : on remonte doucement
-        if (++s.good > 240) { s.scale = Math.min(1, s.scale + 0.05); s.good = 0; r.setPixelRatio(s.base); }
+        if (++s.good > 240) { s.scale = Math.min(1, s.scale + 0.05); s.good = 0; s.resize = true; }
       } else s.good = 0;
     })(prev);
   }
