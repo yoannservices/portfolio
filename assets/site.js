@@ -62,6 +62,7 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'loisirs', path: 'loisirs/creneau/', mini: true, name: 'Créneau', desc: '20 niveaux de stationnement serré, avec PNJ : ville, campagne, forêt et montagne' },
     { cat: 'loisirs', path: 'loisirs/crepuscule/', mini: true, name: 'Crépuscule', desc: 'Tir de précision au crépuscule : un bureau, un tableau de contrats, trois îles et une ville' },
     { cat: 'loisirs', path: 'loisirs/secteur-7/', mini: true, name: 'Secteur 7', desc: 'FPS d’entraînement : stand de tir, match et vagues de robots, parcours avec courses murales' },
+    { cat: 'loisirs', path: 'loisirs/heros-new-york/', mini: true, name: 'Nuit Haute', desc: 'Super-héros dans une grande ville : balancement, vol, hypervitesse, Batmobile, événements' },
     { cat: 'loisirs', path: 'loisirs/nuit-blanche/', mini: true, name: 'Nuit Blanche', desc: 'Déneige un quartier de montagne la nuit : pelle, fraise et quad' },
     { cat: 'loisirs', path: 'loisirs/dernier-colis/', mini: true,         name: 'Dernier Colis',                desc: 'Trottinette, livraisons et quêtes' },
     { cat: 'loisirs', path: 'loisirs/beton-brut/', mini: true, name: 'Béton Brut', desc: 'Skatepark 3D : whips, barspins, flips et grinds' },
