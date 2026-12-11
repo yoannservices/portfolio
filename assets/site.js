@@ -50,30 +50,31 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'educ',    path: 'education/revision/',          name: 'Révision Lycée',         desc: 'Fiches, quiz & flashcards' },
     { cat: 'outils',  path: 'outils/tier-list/',      name: 'Tier List Maker',        desc: 'Classement drag-and-drop' },
     { cat: 'outils',  path: 'outils/banc-essai-moteur/',   name: "Banc d'essai moteur",          desc: "Banc d'essai moteur, boîte et pédales" },
-    { cat: 'loisirs', path: 'loisirs/face-b/', mini: true, name: 'Face B',             desc: 'Drift sur une route de montagne' },
-    { cat: 'loisirs', path: 'loisirs/deux-minutes/', mini: true,      name: 'Deux Minutes',             desc: 'Drift sur une grande plateforme 3D : combos, frôlements, 2 minutes' },
-    { cat: 'loisirs', path: 'loisirs/terminus/', mini: true, name: 'Terminus', desc: 'Simulateur de bus urbain : 5 bus, ville, lignes, horaires, économie et météo' },
-    { cat: 'loisirs', path: 'loisirs/front-de-taille/', mini: true, name: 'Front de Taille', desc: 'Carrière : tir de mine, pelle, chargeuse, tombereau, bouteur, concasseur et camions clients' },
-    { cat: 'loisirs', path: 'loisirs/piste-36/', mini: true,name: 'Piste 36',      desc: 'F-35B et PV-40 à aile basculante, vol libre' },
-    { cat: 'loisirs', path: 'loisirs/route-des-cols/', mini: true, name: 'Route des Cols',        desc: 'Moto sur route de col' },
-    { cat: 'loisirs', path: 'loisirs/apesanteur/', mini: true, name: 'Apesanteur',  desc: 'Roadster 3D : murs, plafonds, vol, boost et tonneaux en ville' },
-    { cat: 'loisirs', path: 'loisirs/cap-libre/', mini: true, name: 'Cap Libre',  desc: 'Île 3D : 11 véhicules à choisir avec la roue (Tab)' },
-    { cat: 'loisirs', path: 'loisirs/versant/', mini: true, name: 'Versant', desc: 'Snowboard, ski et wingsuit en monde ouvert de montagne' },
-    { cat: 'loisirs', path: 'loisirs/creneau/', mini: true, name: 'Créneau', desc: '20 niveaux de stationnement serré, avec PNJ : ville, campagne, forêt et montagne' },
-    { cat: 'loisirs', path: 'loisirs/crepuscule/', mini: true, name: 'Crépuscule', desc: 'Tir de précision au crépuscule : un bureau, un tableau de contrats, trois îles et une ville' },
-    { cat: 'loisirs', path: 'loisirs/secteur-7/', mini: true, name: 'Secteur 7', desc: 'FPS d’entraînement : stand de tir, match et vagues de robots, parcours avec courses murales' },
-    { cat: 'loisirs', path: 'loisirs/heros-new-york/', mini: true, name: 'Nuit Haute', desc: 'Super-héros dans une grande ville : balancement, vol, hypervitesse, Batmobile, événements' },
-    { cat: 'loisirs', path: 'loisirs/nuit-blanche/', mini: true, name: 'Nuit Blanche', desc: 'Déneige un quartier de montagne la nuit : pelle, fraise et quad' },
-    { cat: 'loisirs', path: 'loisirs/dernier-colis/', mini: true,         name: 'Dernier Colis',                desc: 'Trottinette, livraisons et quêtes' },
-    { cat: 'loisirs', path: 'loisirs/beton-brut/', mini: true, name: 'Béton Brut', desc: 'Skatepark 3D : whips, barspins, flips et grinds' },
-    { cat: 'loisirs', path: 'loisirs/ligne-de-pente/', mini: true, name: 'Ligne de Pente', desc: 'VTT de descente freestyle : pistes par graine, tricks, biomes, boutique' },
-    { cat: 'loisirs', path: 'loisirs/ornieres/', mini: true, name: 'Ornières', desc: 'Rallye avec copilote : spéciales par graine, surfaces, météo, dégâts, championnat' },
-    { cat: 'loisirs', path: 'loisirs/grandes-lignes/', mini: true, menu: '#setup, #modal', name: 'Grandes Lignes',      desc: 'Conduite ferroviaire : signalisation, gares et procédures' },
-    { cat: 'loisirs', path: 'loisirs/premier-depart/', mini: true, name: 'Premier Départ', desc: 'Sapeur-pompier : alerte 18, FPT, lance et ARI dans une maison en feu' },
-    { cat: 'loisirs', path: 'loisirs/signal-faible/', mini: true, name: 'Signal Faible',  desc: 'Drone FPV acro : tunnels, bando, course et suivi de voitures en drift' },
-    { cat: 'loisirs', path: 'loisirs/point-de-corde/', mini: true,           name: 'Point de Corde',                desc: 'Simulation de F1 : 8 circuits, 19 bots, météo, stands, radio' },
-    { cat: 'loisirs', path: 'loisirs/genou-a-terre/', mini: true,           name: 'Genou à Terre',                desc: 'Grand Prix moto : 8 circuits, 21 bots, inclinaison réaliste, stands, météo' },
-    { cat: 'loisirs', path: 'loisirs/duel-party/', mini: true, name: 'Tête-à-tête', desc: '13 mini-duels à deux sur le même clavier (ZQSD contre flèches)' },
+    { cat: 'loisirs', path: 'loisirs/drift-montagne-face-b/', mini: true, name: 'Drift en montagne – Face B',             desc: 'Jeu de drift en voiture sur une route de montagne.' },
+    { cat: 'loisirs', path: 'loisirs/drift-chrono-deux-minutes/', mini: true,      name: 'Drift chrono – Deux Minutes',             desc: 'Jeu de drift : marquer un maximum de points en 2 minutes sur une plateforme à obstacles.' },
+    { cat: 'loisirs', path: 'loisirs/bus-terminus/', mini: true, name: 'Bus – Terminus', desc: 'Simulateur de bus en ville : lignes, horaires, passagers et gestion de la compagnie.' },
+    { cat: 'loisirs', path: 'loisirs/engins-chantier-front-de-taille/', mini: true, name: 'Engins de chantier – Front de Taille', desc: 'Simulateur de carrière : pelleteuse, chargeuse, camion-benne, bulldozer et explosifs.' },
+    { cat: 'loisirs', path: 'loisirs/avion-chasse-piste-36/', mini: true,name: 'Avion de chasse – Piste 36',      desc: 'Simulateur de vol : avion de chasse F-35B et avion à hélices basculantes, vol libre.' },
+    { cat: 'loisirs', path: 'loisirs/moto-route-des-cols/', mini: true, name: 'Moto sur route – Route des Cols',        desc: 'Simulateur de moto sur route de montagne et route ouverte.' },
+    { cat: 'loisirs', path: 'loisirs/voiture-volante-apesanteur/', mini: true, name: 'Voiture volante – Apesanteur',  desc: 'Simulateur de voiture futuriste en ville : elle roule sur les murs et les plafonds, et vole.' },
+    { cat: 'loisirs', path: 'loisirs/vehicules-ile-cap-libre/', mini: true, name: 'Véhicules sur une île – Cap Libre',  desc: 'Monde ouvert : conduis voitures, motos et trottinettes ou pilote avions, hélicoptères et drone sur une île.' },
+    { cat: 'loisirs', path: 'loisirs/ski-snowboard-versant/', mini: true, name: 'Ski et snowboard – Versant', desc: 'Jeu de glisse en montagne : ski, snowboard et wingsuit en monde ouvert.' },
+    { cat: 'loisirs', path: 'loisirs/stationnement-creneau/', mini: true, name: 'Stationnement – Créneau', desc: 'Jeu de stationnement : gare ta voiture dans 20 niveaux serrés.' },
+    { cat: 'loisirs', path: 'loisirs/sniper-crepuscule/', mini: true, name: 'Sniper – Crépuscule', desc: 'Jeu de sniper : tir de précision à longue distance sur des cibles et des robots.' },
+    { cat: 'loisirs', path: 'loisirs/montage-moteurs-banc-essai/', mini: true, menu: '#screen.on', name: 'Montage de moteurs – Banc d’Essai', desc: 'Jeu de mécanique : monte un moteur pièce par pièce puis fais-le tourner au banc.' },
+    { cat: 'loisirs', path: 'loisirs/tir-robots-secteur-7/', mini: true, name: 'Tir contre robots – Secteur 7', desc: 'Jeu de tir à la première personne (FPS) contre des robots, avec stand de tir et parcours.' },
+    { cat: 'loisirs', path: 'loisirs/super-heros-nuit-haute/', mini: true, name: 'Super-héros – Nuit Haute', desc: 'Jeu de super-héros dans une grande ville de nuit : voler, se balancer, arrêter les criminels.' },
+    { cat: 'loisirs', path: 'loisirs/deneigement-nuit-blanche/', mini: true, name: 'Déneigement – Nuit Blanche', desc: 'Jeu de déneigement la nuit : pelle, fraise à neige et quad.' },
+    { cat: 'loisirs', path: 'loisirs/livraison-dernier-colis/', mini: true,         name: 'Livraison – Dernier Colis',                desc: 'Jeu de livraison de colis en deux-roues électrique, avec quêtes et garage.' },
+    { cat: 'loisirs', path: 'loisirs/trottinette-beton-brut/', mini: true, name: 'Trottinette freestyle – Béton Brut', desc: 'Jeu de trottinette freestyle en skatepark : figures et combos.' },
+    { cat: 'loisirs', path: 'loisirs/vtt-ligne-de-pente/', mini: true, name: 'VTT de descente – Ligne de Pente', desc: 'Jeu de VTT en descente de montagne, avec figures et boutique.' },
+    { cat: 'loisirs', path: 'loisirs/rallye-ornieres/', mini: true, name: 'Rallye – Ornières', desc: 'Jeu de rallye en voiture avec copilote, météo, dégâts et championnat.' },
+    { cat: 'loisirs', path: 'loisirs/train-grandes-lignes/', mini: true, menu: '#setup, #modal', name: 'Train – Grandes Lignes',      desc: 'Simulateur de train en France : compose ton train, conduis-le de gare en gare avec la signalisation.' },
+    { cat: 'loisirs', path: 'loisirs/pompier-premier-depart/', mini: true, name: 'Pompier – Premier Départ', desc: 'Simulateur de pompier : partir en camion et éteindre l’incendie d’une maison.' },
+    { cat: 'loisirs', path: 'loisirs/drone-fpv-signal-faible/', mini: true, name: 'Drone FPV – Signal Faible',  desc: 'Simulateur de drone FPV (vue depuis le drone) : acrobaties, course et poursuite de voitures.' },
+    { cat: 'loisirs', path: 'loisirs/formule-1-point-de-corde/', mini: true,           name: 'Formule 1 – Point de Corde',                desc: 'Simulateur de course de Formule 1 contre l’ordinateur : 8 circuits, stands, météo.' },
+    { cat: 'loisirs', path: 'loisirs/moto-gp-genou-a-terre/', mini: true,           name: 'Grand Prix moto – Genou à Terre',                desc: 'Simulateur de course de motos (type MotoGP) contre l’ordinateur.' },
+    { cat: 'loisirs', path: 'loisirs/duels-2-joueurs-tete-a-tete/', mini: true, name: 'Duels à 2 – Tête-à-tête', desc: 'Mini-jeux à 2 joueurs sur le même clavier (13 duels).' },
     { cat: 'outils',  path: 'outils/sport-live/',    name: 'Sport Live',            desc: 'Scores en direct, compos, stats et simulation 3D' },
     { cat: 'outils',  path: 'outils/music-player/',   name: 'Music Player',           desc: 'Lecteur audio & playlists' },
     { cat: 'outils',  path: 'outils/pokedex/',             name: 'Pokédex Complet',        desc: '1025 Pokémon' },
@@ -107,8 +108,11 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
   // chaque projet (jeu, outil, développement, éducation) a son dépôt GitHub Pages, nommé comme son dossier ; en local, chemins du dossier web
   const online = standalone || /github\.io$/.test(location.hostname);
   const NO_REPO = ['pieces-detachees-tel']; // projets gardés en local
+  // dossier -> dépôt GitHub (les dépôts ont gardé leur ancien nom au renommage du 2026-12-11)
+  const REPOS = { 'drift-montagne-face-b': 'face-b', 'drift-chrono-deux-minutes': 'deux-minutes', 'avion-chasse-piste-36': 'piste-36', 'moto-route-des-cols': 'route-des-cols', 'vehicules-ile-cap-libre': 'cap-libre', 'ski-snowboard-versant': 'versant', 'stationnement-creneau': 'creneau', 'sniper-crepuscule': 'crepuscule', 'montage-moteurs-banc-essai': 'banc-essai', 'metro-paris-correspondance': 'correspondance', 'tir-robots-secteur-7': 'secteur-7', 'super-heros-nuit-haute': 'heros-new-york', 'deneigement-nuit-blanche': 'nuit-blanche', 'voiture-volante-apesanteur': 'apesanteur', 'train-grandes-lignes': 'grandes-lignes', 'drone-fpv-signal-faible': 'signal-faible', 'bus-terminus': 'terminus', 'engins-chantier-front-de-taille': 'front-de-taille', 'pompier-premier-depart': 'premier-depart', 'livraison-dernier-colis': 'dernier-colis', 'trottinette-beton-brut': 'beton-brut', 'vtt-ligne-de-pente': 'ligne-de-pente', 'rallye-ornieres': 'ornieres', 'formule-1-point-de-corde': 'point-de-corde', 'moto-gp-genou-a-terre': 'genou-a-terre', 'duels-2-joueurs-tete-a-tete': 'duel-party' };
+  const repo = d => REPOS[d] || d;
   function url(p) {
-    if (online && !NO_REPO.includes(p.path.split('/')[1])) return `https://yoannservices.github.io/${p.path.split('/')[1]}/`;
+    if (online && !NO_REPO.includes(p.path.split('/')[1])) return `https://yoannservices.github.io/${repo(p.path.split('/')[1])}/`;
     return new URL(p.path.endsWith('.html') ? p.path : p.path + 'index.html', root).href;
   }
   function esc(s) {

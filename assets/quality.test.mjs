@@ -1,7 +1,7 @@
 // Test Node de quality.js : node assets/quality.test.mjs
 import { createRequire } from 'module';
 import assert from 'assert';
-const T = createRequire(import.meta.url)('../loisirs/point-de-corde/vendor/three.min.js');
+const T = createRequire(import.meta.url)('../loisirs/formule-1-point-de-corde/vendor/three.min.js');
 const { frameUpdate, Q } = await import('./quality.js');
 Q.mode = 'haut';
 const scene = new T.Scene(); scene.background = new T.Color(0x88aacc);
