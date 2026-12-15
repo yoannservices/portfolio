@@ -50,9 +50,9 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'educ',    path: 'education/revision/',          name: 'Révision Lycée',         desc: 'Fiches, quiz & flashcards' },
     { cat: 'outils',  path: 'outils/tier-list/',      name: 'Tier List Maker',        desc: 'Classement drag-and-drop' },
     { cat: 'outils',  path: 'outils/banc-essai-moteur/',   name: "Banc d'essai moteur",          desc: "Banc d'essai moteur, boîte et pédales" },
-    { cat: 'loisirs', path: 'loisirs/drift-montagne-face-b/', mini: true, name: 'Drift en montagne – Face B',             desc: 'Jeu de drift en voiture sur une route de montagne.' },
+    { cat: 'loisirs', path: 'loisirs/drift-montagne-face-b/', mini: true, pauseMenu: '#menu-pause [data-view=pause]', name: 'Drift en montagne – Face B',             desc: 'Jeu de drift en voiture sur une route de montagne.' },
     { cat: 'loisirs', path: 'loisirs/drift-chrono-deux-minutes/', mini: true,      name: 'Drift chrono – Deux Minutes',             desc: 'Jeu de drift : marquer un maximum de points en 2 minutes sur une plateforme à obstacles.' },
-    { cat: 'loisirs', path: 'loisirs/bus-terminus/', mini: true, name: 'Bus – Terminus', desc: 'Simulateur de bus en ville : lignes, horaires, passagers et gestion de la compagnie.' },
+    { cat: 'loisirs', path: 'loisirs/bus-terminus/', mini: true, pauseMenu: '#menu[data-pause="true"]', name: 'Bus – Terminus', desc: 'Simulateur de bus en ville : lignes, horaires, passagers et gestion de la compagnie.' },
     { cat: 'loisirs', path: 'loisirs/engins-chantier-front-de-taille/', mini: true, name: 'Engins de chantier – Front de Taille', desc: 'Simulateur de carrière : pelleteuse, chargeuse, camion-benne, bulldozer et explosifs.' },
     { cat: 'loisirs', path: 'loisirs/avion-chasse-piste-36/', mini: true,name: 'Avion de chasse – Piste 36',      desc: 'Simulateur de vol : avion de chasse F-35B et avion à hélices basculantes, vol libre.' },
     { cat: 'loisirs', path: 'loisirs/moto-route-des-cols/', mini: true, name: 'Moto sur route – Route des Cols',        desc: 'Simulateur de moto sur route de montagne et route ouverte.' },
@@ -60,9 +60,9 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
     { cat: 'loisirs', path: 'loisirs/vehicules-ile-cap-libre/', mini: true, name: 'Véhicules sur une île – Cap Libre',  desc: 'Monde ouvert : conduis voitures, motos et trottinettes ou pilote avions, hélicoptères et drone sur une île.' },
     { cat: 'loisirs', path: 'loisirs/ski-snowboard-versant/', mini: true, name: 'Ski et snowboard – Versant', desc: 'Jeu de glisse en montagne : ski, snowboard et wingsuit en monde ouvert.' },
     { cat: 'loisirs', path: 'loisirs/stationnement-creneau/', mini: true, name: 'Stationnement – Créneau', desc: 'Jeu de stationnement : gare ta voiture dans 20 niveaux serrés.' },
-    { cat: 'loisirs', path: 'loisirs/sniper-crepuscule/', mini: true, name: 'Sniper – Crépuscule', desc: 'Jeu de sniper : tir de précision à longue distance sur des cibles et des robots.' },
+    { cat: 'loisirs', path: 'loisirs/sniper-crepuscule/', mini: true, pauseMenu: '[data-do=resume]', name: 'Sniper – Crépuscule', desc: 'Jeu de sniper : tir de précision à longue distance sur des cibles et des robots.' },
     { cat: 'loisirs', path: 'loisirs/montage-moteurs-banc-essai/', mini: true, menu: '#screen.on', name: 'Montage de moteurs – Banc d’Essai', desc: 'Jeu de mécanique : monte un moteur pièce par pièce puis fais-le tourner au banc.' },
-    { cat: 'loisirs', path: 'loisirs/tir-robots-secteur-7/', mini: true, name: 'Tir contre robots – Secteur 7', desc: 'Jeu de tir à la première personne (FPS) contre des robots, avec stand de tir et parcours.' },
+    { cat: 'loisirs', path: 'loisirs/tir-robots-secteur-7/', mini: true, pauseMenu: '[data-do=resume]', name: 'Tir contre robots – Secteur 7', desc: 'Jeu de tir à la première personne (FPS) contre des robots, avec stand de tir et parcours.' },
     { cat: 'loisirs', path: 'loisirs/super-heros-nuit-haute/', mini: true, name: 'Super-héros – Nuit Haute', desc: 'Jeu de super-héros dans une grande ville de nuit : voler, se balancer, arrêter les criminels.' },
     { cat: 'loisirs', path: 'loisirs/deneigement-nuit-blanche/', mini: true, name: 'Déneigement – Nuit Blanche', desc: 'Jeu de déneigement la nuit : pelle, fraise à neige et quad.' },
     { cat: 'loisirs', path: 'loisirs/livraison-dernier-colis/', mini: true,         name: 'Livraison – Dernier Colis',                desc: 'Jeu de livraison de colis en deux-roues électrique, avec quêtes et garage.' },
@@ -109,7 +109,7 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
   const online = standalone || /github\.io$/.test(location.hostname);
   const NO_REPO = ['pieces-detachees-tel']; // projets gardés en local
   // dossier -> dépôt GitHub (les dépôts ont gardé leur ancien nom au renommage du 2026-12-11)
-  const REPOS = { 'drift-montagne-face-b': 'face-b', 'drift-chrono-deux-minutes': 'deux-minutes', 'avion-chasse-piste-36': 'piste-36', 'moto-route-des-cols': 'route-des-cols', 'vehicules-ile-cap-libre': 'cap-libre', 'ski-snowboard-versant': 'versant', 'stationnement-creneau': 'creneau', 'sniper-crepuscule': 'crepuscule', 'montage-moteurs-banc-essai': 'banc-essai', 'metro-paris-correspondance': 'correspondance', 'tir-robots-secteur-7': 'secteur-7', 'super-heros-nuit-haute': 'heros-new-york', 'deneigement-nuit-blanche': 'nuit-blanche', 'voiture-volante-apesanteur': 'apesanteur', 'train-grandes-lignes': 'grandes-lignes', 'drone-fpv-signal-faible': 'signal-faible', 'bus-terminus': 'terminus', 'engins-chantier-front-de-taille': 'front-de-taille', 'pompier-premier-depart': 'premier-depart', 'livraison-dernier-colis': 'dernier-colis', 'trottinette-beton-brut': 'beton-brut', 'vtt-ligne-de-pente': 'ligne-de-pente', 'rallye-ornieres': 'ornieres', 'formule-1-point-de-corde': 'point-de-corde', 'moto-gp-genou-a-terre': 'genou-a-terre', 'duels-2-joueurs-tete-a-tete': 'duel-party' };
+  const REPOS = { 'drift-montagne-face-b': 'face-b', 'drift-chrono-deux-minutes': 'deux-minutes', 'avion-chasse-piste-36': 'piste-36', 'moto-route-des-cols': 'route-des-cols', 'vehicules-ile-cap-libre': 'cap-libre', 'ski-snowboard-versant': 'versant', 'stationnement-creneau': 'creneau', 'sniper-crepuscule': 'crepuscule', 'montage-moteurs-banc-essai': 'banc-essai', 'tir-robots-secteur-7': 'secteur-7', 'super-heros-nuit-haute': 'heros-new-york', 'deneigement-nuit-blanche': 'nuit-blanche', 'voiture-volante-apesanteur': 'apesanteur', 'train-grandes-lignes': 'grandes-lignes', 'drone-fpv-signal-faible': 'signal-faible', 'bus-terminus': 'terminus', 'engins-chantier-front-de-taille': 'front-de-taille', 'pompier-premier-depart': 'premier-depart', 'livraison-dernier-colis': 'dernier-colis', 'trottinette-beton-brut': 'beton-brut', 'vtt-ligne-de-pente': 'ligne-de-pente', 'rallye-ornieres': 'ornieres', 'formule-1-point-de-corde': 'point-de-corde', 'moto-gp-genou-a-terre': 'genou-a-terre', 'duels-2-joueurs-tete-a-tete': 'duel-party' };
   const repo = d => REPOS[d] || d;
   function url(p) {
     if (online && !NO_REPO.includes(p.path.split('/')[1])) return `https://yoannservices.github.io/${repo(p.path.split('/')[1])}/`;
@@ -219,7 +219,7 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
       else if (e.key === 'Escape' && !menu.hidden) { open(false); toggle.focus(); }
     });
 
-    // Jeux plein écran : la barre n'apparaît que dans un menu (pause, départ), jamais en jeu.
+    // Jeux plein écran : la barre n'apparaît que dans le menu pause, jamais en jeu ni sur les autres menus (départ, résultats).
     // PROJECTS : menu = sélecteur des menus du jeu (exclusif), pour un jeu dont le HUD ressemble à un menu ;
     // sinon on devine : carte du kit (.hk-card/.hk-foot/.hk-scrim), bouton « Reprendre », menu déclaré pour hud-kit.js (data-hk-menu),
     // ou panneau fixe plein écran à 2 boutons ou plus. Un jeu en canvas peut fournir window.__menuOpen().
@@ -237,9 +237,12 @@ if (document.head && !document.querySelector('link[rel~="icon"]')) document.head
         || any(document.documentElement.dataset.hkMenu || ((document.querySelector('script[data-menu]') || {}).dataset || {}).menu)
         || any('body > *, body > * > *', panel);
       const menuOpen = () => !!(window.__menuOpen && window.__menuOpen()) || (current.menu ? any(current.menu) : guess());
+      // Pause : window.__pauseOpen() du jeu, sinon entrée PROJECTS `pauseMenu`, sinon un titre visible qui commence par « Pause ».
+      const pauseTitle = e => e.textContent.length < 40 && /^\s*pause(?![a-zà-ÿ])/i.test(e.textContent) && !e.closest('button,a,li,dl,table,.ui-bar,script,style') && !e.querySelector('kbd') && !(e.previousElementSibling && e.previousElementSibling.tagName === 'KBD') && shown(e);
+      const pauseOpen = () => window.__pauseOpen ? !!window.__pauseOpen() : current.pauseMenu ? any(current.pauseMenu) : any('body *', pauseTitle);
       document.head.append(Object.assign(document.createElement('style'), { textContent: 'html.ui-mini:not(.ui-menu-open) .ui-bar{display:none!important}' }));
       setInterval(() => {
-        const on = menuOpen();
+        const on = menuOpen() && pauseOpen();
         document.documentElement.classList.toggle('ui-menu-open', on);
         if (!on) open(false);
       }, 250);
