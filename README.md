@@ -1,5 +1,7 @@
 # Portfolio
 
+Version : 1.0.0 (2026-12-25)
+
 Mon portfolio : applications web, outils JavaScript, simulations interactives et projets Arduino.
 
 **▶ Démo en ligne : [https://yoannservices.github.io/portfolio/](https://yoannservices.github.io/portfolio/)**
@@ -18,7 +20,7 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 python -m http.server 8000
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/developpement/portfolio/).
+puis allez sur http://localhost:8000 (dans le dossier `public/web/` de Mes Projets : http://localhost:8000/developpement/portfolio/).
 
 ## Structure
 
